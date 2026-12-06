@@ -178,15 +178,6 @@
   .facts b{color:var(--text);display:block}
   .badge-dev{display:inline-block;font-size:.7rem;padding:.12rem .55rem;border-radius:99px;border:1px solid var(--a2);color:var(--a2);margin-left:.5rem;vertical-align:middle}
 
-  /* Galeria */
-  .gallery{display:grid;gap:1rem;grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
-  .shot{position:relative;aspect-ratio:4/3;border-radius:var(--radius);overflow:hidden;border:1px solid var(--line);display:grid;place-items:center;
-    background:linear-gradient(135deg,hsl(var(--hue) 70% 12%),hsl(calc(var(--hue) + 70) 70% 14%))}
-  .shot img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .8s}
-  .shot:hover img{transform:scale(1.07)}
-  .shot figcaption{position:absolute;left:0;right:0;bottom:0;padding:1.4rem 1rem .8rem;font-size:.88rem;background:linear-gradient(transparent,rgba(5,7,15,.85));z-index:2}
-  .shot .ph{color:var(--muted);font-size:.85rem;text-align:center;padding:1rem}
-
   /* Contato */
   form.contact{background:var(--glass);border:1px solid var(--line);border-radius:var(--radius);padding:1.7rem;max-width:660px;backdrop-filter:blur(12px)}
   label{display:block;font-weight:600;font-size:.92rem;margin:1.1rem 0 .45rem}
@@ -329,19 +320,6 @@
         <li class="rv"><b>Projeto em andamento <span class="badge-dev mono">em desenvolvimento</span></b>MRL.AI: IA que ajuda a responder comentários no Instagram</li>
         <li class="rv"><b>Atendo</b>Contabilidades e empresas de qualquer segmento</li>
       </ul>
-    </div>
-  </section>
-
-  <section id="bastidores">
-    <div class="wrap">
-      <p class="eyebrow mono rv">// pessoal</p>
-      <h2 class="rv">Além do código</h2>
-      <p class="sub rv">Um pouco de quem está por trás das automações.</p>
-      <div class="gallery">
-        <figure class="shot rv"><span class="ph mono">coloque assets/g1.jpg</span><img src="assets/g1.jpg" alt="Enzo Meirelles em um passeio" style="object-position:50% 30%" onerror="this.remove()"><figcaption>Sempre em movimento</figcaption></figure>
-        <figure class="shot rv"><span class="ph mono">coloque assets/g2.jpg</span><img src="assets/g2.jpg" alt="Enzo Meirelles com a roda-gigante ao fundo" style="object-position:50% 40%" onerror="this.remove()"><figcaption>Recarregando as ideias</figcaption></figure>
-        <figure class="shot rv"><span class="ph mono">coloque assets/g3.jpg</span><img src="assets/g3.jpg" alt="Enzo Meirelles olhando o pôr do sol no Rio de Janeiro" style="object-position:85% 50%" onerror="this.remove()"><figcaption>Rio de Janeiro</figcaption></figure>
-      </div>
     </div>
   </section>
 

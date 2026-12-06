@@ -15,9 +15,8 @@ const WHATSAPP_NUMERO = "55XXXXXXXXXXX";
 
 Formato: código do país + DDD + número, só dígitos. Exemplo (Brasil, DDD 11): `5511999999999`.
 
-## 1b. Fotos e modelos de IA
+## 1b. Modelos de IA e nome
 
-- **Fotos:** coloque os arquivos em `assets/` (veja `assets/LEIA-ME.txt`): `foto.jpg` (perfil) e `g1.jpg`, `g2.jpg`, `g3.jpg` (galeria). Sem elas, o site mostra as iniciais "EM".
 - **Modelos de IA:** edite a lista `MODELOS` no início do script do `index.html`. Deixe só os que você realmente usa.
 - **Nome da marca:** hoje é `MEIRELLES.AI`. Para trocar, busque esse texto no `index.html` (logo e rodapé).
 
