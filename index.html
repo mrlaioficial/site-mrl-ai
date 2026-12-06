@@ -4,100 +4,239 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Enzo Meirelles | IA & Automação</title>
-<meta name="description" content="Enzo Meirelles: Inteligência Artificial, agentes e automação de processos para empresas. Transformo trabalho manual em automático.">
+<meta name="description" content="Enzo Meirelles: Inteligência Artificial, agentes e automação de processos para empresas. Transformando trabalho manual em automático.">
 <meta property="og:title" content="Enzo Meirelles | IA & Automação">
 <meta property="og:description" content="Inteligência Artificial, agentes e automação de processos. Transformando trabalho manual em automático.">
 <meta property="og:type" content="website">
-<meta name="theme-color" content="#0b0f1a">
+<meta name="theme-color" content="#05070f">
 <style>
+  /* ===== Tema: a matiz (--hue) muda conforme o scroll ===== */
   :root{
-    --bg:#0b0f1a; --bg2:#121829; --card:#161d31; --line:#26304d;
-    --text:#e8ecf6; --muted:#9aa6c4; --accent:#6ea8ff; --accent2:#9b7bff; --wa:#25d366;
-    --radius:16px;
+    --hue:210;
+    --bg:#05070f;
+    --text:#e9eefc;
+    --muted:#9aa7c7;
+    --line:rgba(140,170,255,.16);
+    --glass:rgba(14,20,38,.55);
+    --a1:hsl(var(--hue) 100% 68%);
+    --a2:hsl(calc(var(--hue) + 70) 100% 72%);
+    --glow:hsl(var(--hue) 100% 60% / .35);
+    --wa:#25d366;
+    --radius:18px;
   }
   *{box-sizing:border-box;margin:0;padding:0}
   html{scroll-behavior:smooth}
   body{
     font-family:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
-    background:var(--bg); color:var(--text); line-height:1.6;
-    -webkit-font-smoothing:antialiased;
+    background:var(--bg);color:var(--text);line-height:1.6;
+    -webkit-font-smoothing:antialiased;overflow-x:hidden;
   }
   a{color:inherit}
-  .wrap{width:min(1080px,100% - 2.5rem);margin-inline:auto}
-  header.top{position:sticky;top:0;z-index:10;background:rgba(11,15,26,.85);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
-  header.top .wrap{display:flex;align-items:center;justify-content:space-between;height:64px}
-  .logo{font-weight:700;letter-spacing:.2px;text-decoration:none}
-  .logo span{color:var(--accent)}
-  nav a{margin-left:1.4rem;color:var(--muted);text-decoration:none;font-size:.95rem}
-  nav a:hover{color:var(--text)}
-  @media(max-width:640px){nav a.hide-sm{display:none}}
+  .wrap{width:min(1120px,100% - 2.5rem);margin-inline:auto}
+  .mono{font-family:ui-monospace,"Cascadia Code",Consolas,Menlo,monospace}
 
-  .hero{padding:96px 0 72px;background:radial-gradient(900px 400px at 80% -10%,rgba(155,123,255,.18),transparent),radial-gradient(700px 400px at 0% 0%,rgba(110,168,255,.15),transparent)}
-  .tag{display:inline-block;padding:.35rem .8rem;border:1px solid var(--line);border-radius:99px;color:var(--muted);font-size:.85rem;background:var(--bg2)}
-  h1{font-size:clamp(2.1rem,5.5vw,3.6rem);line-height:1.1;margin:1.1rem 0 1rem;letter-spacing:-.02em}
-  h1 em{font-style:normal;background:linear-gradient(90deg,var(--accent),var(--accent2));-webkit-background-clip:text;background-clip:text;color:transparent}
-  .lead{font-size:1.15rem;color:var(--muted);max-width:620px}
-  .cta{display:flex;flex-wrap:wrap;gap:.8rem;margin-top:2rem}
-  .btn{display:inline-flex;align-items:center;gap:.55rem;padding:.85rem 1.3rem;border-radius:12px;border:1px solid var(--line);text-decoration:none;font-weight:600;cursor:pointer;font-size:1rem;background:var(--card);color:var(--text);font-family:inherit}
-  .btn:hover{border-color:var(--accent)}
+  /* ===== Camadas de fundo ===== */
+  #net{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
+  .orbs{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden}
+  .orb{position:absolute;border-radius:50%;filter:blur(90px);opacity:.5;will-change:transform}
+  .orb.o1{width:520px;height:520px;left:-120px;top:-80px;background:hsl(var(--hue) 100% 55% / .45)}
+  .orb.o2{width:460px;height:460px;right:-100px;top:30%;background:hsl(calc(var(--hue) + 70) 100% 60% / .35)}
+  .orb.o3{width:380px;height:380px;left:30%;bottom:-120px;background:hsl(calc(var(--hue) + 140) 100% 55% / .25)}
+  .gridfx{position:fixed;inset:0;z-index:0;pointer-events:none;
+    background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);
+    background-size:56px 56px;
+    -webkit-mask-image:radial-gradient(320px circle at var(--cx,50%) var(--cy,40%),#000,transparent 70%);
+            mask-image:radial-gradient(320px circle at var(--cx,50%) var(--cy,40%),#000,transparent 70%);
+    opacity:.9}
+  .vignette{position:fixed;inset:0;z-index:0;pointer-events:none;background:radial-gradient(ellipse at center,transparent 40%,rgba(5,7,15,.75))}
+  .cursor{position:fixed;left:0;top:0;width:360px;height:360px;margin:-180px 0 0 -180px;border-radius:50%;z-index:0;pointer-events:none;
+    background:radial-gradient(circle,hsl(var(--hue) 100% 60% / .16),transparent 65%);mix-blend-mode:screen;opacity:0;transition:opacity .4s}
+  .cursor.on{opacity:1}
+  .progress{position:fixed;left:0;top:0;height:3px;width:100%;z-index:50;transform-origin:0 50%;transform:scaleX(0);
+    background:linear-gradient(90deg,var(--a1),var(--a2));box-shadow:0 0 12px var(--glow)}
+  main,header.top,footer{position:relative;z-index:2}
+
+  /* ===== Topo ===== */
+  header.top{position:sticky;top:0;z-index:40;backdrop-filter:blur(14px);background:rgba(5,7,15,.55);border-bottom:1px solid var(--line)}
+  header.top .wrap{display:flex;align-items:center;justify-content:space-between;height:66px}
+  .logo{font-weight:800;letter-spacing:.14em;text-decoration:none;font-size:1.02rem;position:relative}
+  .logo span{color:var(--a1)}
+  .logo:hover{animation:glitch .35s steps(2) 1}
+  @keyframes glitch{
+    0%{text-shadow:2px 0 var(--a1),-2px 0 var(--a2);transform:translateX(0)}
+    50%{text-shadow:-2px 0 var(--a1),2px 0 var(--a2);transform:translateX(1px)}
+    100%{text-shadow:none;transform:none}}
+  nav a{margin-left:1.5rem;color:var(--muted);text-decoration:none;font-size:.92rem;position:relative;padding:.3rem 0;transition:color .2s}
+  nav a::after{content:"";position:absolute;left:0;bottom:0;height:2px;width:100%;background:linear-gradient(90deg,var(--a1),var(--a2));transform:scaleX(0);transform-origin:0 50%;transition:transform .3s}
+  nav a:hover,nav a.act{color:var(--text)}
+  nav a:hover::after,nav a.act::after{transform:scaleX(1)}
+  @media(max-width:700px){nav a.hide-sm{display:none}}
+
+  /* ===== Botões ===== */
+  .btn{display:inline-flex;align-items:center;gap:.6rem;padding:.9rem 1.4rem;border-radius:14px;border:1px solid var(--line);text-decoration:none;font-weight:700;cursor:pointer;font-size:1rem;
+    background:var(--glass);color:var(--text);font-family:inherit;backdrop-filter:blur(8px);transition:border-color .25s,box-shadow .25s,translate .15s;will-change:transform}
+  .btn:hover{border-color:var(--a1);box-shadow:0 0 28px var(--glow)}
   .btn.wa{background:var(--wa);border-color:var(--wa);color:#04210f}
-  .btn.wa:hover{filter:brightness(1.08)}
+  .btn.wa:hover{box-shadow:0 0 34px rgba(37,211,102,.55)}
   .btn svg{width:20px;height:20px;fill:currentColor}
+  .cta{display:flex;flex-wrap:wrap;gap:.9rem;margin-top:2rem}
 
-  section{padding:72px 0}
-  section.alt{background:var(--bg2);border-block:1px solid var(--line)}
-  h2{font-size:clamp(1.6rem,3.5vw,2.2rem);letter-spacing:-.01em;margin-bottom:.6rem}
-  .sub{color:var(--muted);max-width:640px;margin-bottom:2.2rem}
-  .grid{display:grid;gap:1.1rem;grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
-  .card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:1.4rem}
-  .card .ic{font-size:1.7rem;margin-bottom:.6rem}
-  .card h3{font-size:1.1rem;margin-bottom:.35rem}
-  .card p{color:var(--muted);font-size:.97rem}
-  .steps{counter-reset:s}
-  .steps .card{position:relative;padding-top:2.6rem}
-  .steps .card::before{counter-increment:s;content:counter(s);position:absolute;top:1rem;left:1.4rem;width:28px;height:28px;border-radius:50%;background:linear-gradient(135deg,var(--accent),var(--accent2));color:#0b0f1a;font-weight:800;display:grid;place-items:center;font-size:.9rem}
-  .about{display:grid;gap:2rem;grid-template-columns:1.3fr 1fr;align-items:start}
-  @media(max-width:760px){.about{grid-template-columns:1fr}}
-  .about p+p{margin-top:1rem}
+  /* ===== Hero ===== */
+  .hero{min-height:calc(100vh - 66px);display:flex;align-items:center;padding:56px 0 72px}
+  .hero .wrap{display:grid;grid-template-columns:1.25fr .75fr;gap:3rem;align-items:center}
+  @media(max-width:880px){.hero .wrap{grid-template-columns:1fr}.photo-box{order:-1;max-width:260px}}
+  .tag{display:inline-flex;align-items:center;gap:.55rem;padding:.4rem .9rem;border:1px solid var(--line);border-radius:99px;color:var(--muted);font-size:.82rem;background:var(--glass);backdrop-filter:blur(8px)}
+  .tag i{width:8px;height:8px;border-radius:50%;background:var(--a1);box-shadow:0 0 10px var(--a1);animation:pulse 1.8s infinite}
+  @keyframes pulse{50%{opacity:.35;transform:scale(.7)}}
+  h1{font-size:clamp(2.2rem,5.6vw,3.9rem);line-height:1.08;margin:1.2rem 0 1rem;letter-spacing:-.025em}
+  .grad{background:linear-gradient(90deg,var(--a1),var(--a2));-webkit-background-clip:text;background-clip:text;color:transparent}
+  .lead{font-size:1.12rem;color:var(--muted);max-width:610px}
+  .typed-line{margin-top:1.3rem;font-size:1.15rem;color:var(--muted)}
+  .typed-line b{color:var(--a1);font-weight:600}
+  .caret{display:inline-block;width:.55ch;height:1.1em;vertical-align:-.15em;background:var(--a1);margin-left:2px;animation:blink 1s steps(1) infinite}
+  @keyframes blink{50%{opacity:0}}
+
+  .photo-box{position:relative;width:100%;aspect-ratio:1;justify-self:center;max-width:340px}
+  .photo-ring{position:absolute;inset:-6px;border-radius:50%;background:conic-gradient(from 0deg,var(--a1),var(--a2),transparent 60%,var(--a1));animation:spin 8s linear infinite;filter:blur(.5px)}
+  .photo-ring::after{content:"";position:absolute;inset:6px;border-radius:50%;background:var(--bg)}
+  .photo{position:absolute;inset:0;border-radius:50%;overflow:hidden;display:grid;place-items:center;background:linear-gradient(135deg,#0d1530,#1a1040);
+    box-shadow:0 0 70px var(--glow);will-change:transform}
+  .photo img{width:100%;height:100%;object-fit:cover;display:block}
+  .photo .ini{position:absolute;font-size:4.2rem;font-weight:800;letter-spacing:.06em;background:linear-gradient(135deg,var(--a1),var(--a2));-webkit-background-clip:text;background-clip:text;color:transparent}
+  .photo.has img{position:relative;z-index:1}
+  .photo.has .ini{display:none}
+  .float-chip{position:absolute;padding:.4rem .8rem;border-radius:99px;font-size:.78rem;background:var(--glass);border:1px solid var(--line);backdrop-filter:blur(10px);white-space:nowrap;animation:bob 5s ease-in-out infinite}
+  .float-chip.c1{left:-14%;top:12%}
+  .float-chip.c2{right:-2%;top:48%;animation-delay:-1.6s}
+  .float-chip.c3{left:2%;bottom:2%;animation-delay:-3.1s}
+  @keyframes bob{50%{translate:0 -10px}}
+  @keyframes spin{to{transform:rotate(360deg)}}
+  .scroll-hint{position:absolute;left:50%;bottom:22px;translate:-50% 0;color:var(--muted);font-size:.75rem;letter-spacing:.2em;text-transform:uppercase;display:flex;flex-direction:column;align-items:center;gap:.5rem}
+  .scroll-hint::after{content:"";width:1px;height:34px;background:linear-gradient(var(--a1),transparent);animation:drop 1.8s infinite}
+  @keyframes drop{0%{transform:scaleY(0);transform-origin:0 0}50%{transform:scaleY(1);transform-origin:0 0}51%{transform-origin:0 100%}100%{transform:scaleY(0);transform-origin:0 100%}}
+  .hero{position:relative}
+
+  /* ===== Seções ===== */
+  section{padding:96px 0;position:relative}
+  .eyebrow{font-size:.8rem;letter-spacing:.22em;text-transform:uppercase;color:var(--a1);margin-bottom:.8rem}
+  h2{font-size:clamp(1.7rem,3.8vw,2.5rem);letter-spacing:-.015em;margin-bottom:.7rem}
+  .sub{color:var(--muted);max-width:640px;margin-bottom:2.4rem}
+
+  /* Revelar ao rolar (usa propriedades individuais para não brigar com o tilt) */
+  .js .rv{opacity:0;translate:0 36px;filter:blur(6px);transition:opacity .9s cubic-bezier(.2,.7,.2,1),translate .9s cubic-bezier(.2,.7,.2,1),filter .9s}
+  .js .rv.in{opacity:1;translate:0 0;filter:none}
+
+  /* Cards com brilho que segue o mouse + inclinação 3D */
+  .grid{display:grid;gap:1.1rem;grid-template-columns:repeat(auto-fit,minmax(250px,1fr))}
+  .card{position:relative;background:var(--glass);border:1px solid var(--line);border-radius:var(--radius);padding:1.5rem;backdrop-filter:blur(10px);
+    transform-style:preserve-3d;transition:transform .25s ease,border-color .3s;will-change:transform;overflow:hidden}
+  .card::before{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;opacity:0;transition:opacity .3s;
+    background:radial-gradient(420px circle at var(--mx,50%) var(--my,50%),hsl(var(--hue) 100% 65% / .22),transparent 45%)}
+  .card:hover{border-color:hsl(var(--hue) 100% 70% / .5)}
+  .card:hover::before{opacity:1}
+  .card .ic{font-size:1.8rem;margin-bottom:.7rem;display:inline-block}
+  .card h3{font-size:1.1rem;margin-bottom:.4rem}
+  .card p{color:var(--muted);font-size:.96rem}
+
+  /* Faixa de modelos de IA */
+  .marquee{overflow:hidden;border-block:1px solid var(--line);background:rgba(5,7,15,.4);backdrop-filter:blur(8px);padding:1.1rem 0;
+    -webkit-mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent);mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent)}
+  .marquee-track{display:flex;gap:3rem;width:max-content;animation:slide 32s linear infinite}
+  .marquee:hover .marquee-track{animation-play-state:paused}
+  .marquee-track span{font-size:1.3rem;font-weight:700;letter-spacing:.1em;color:var(--muted);white-space:nowrap}
+  .marquee-track span b{color:var(--a1);margin-right:.5rem}
+  @keyframes slide{to{transform:translateX(-50%)}}
+
+  .models{display:grid;gap:1.1rem;grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
+  .model{display:flex;gap:1rem;align-items:flex-start}
+  .model .badge{flex:none;width:52px;height:52px;border-radius:14px;display:grid;place-items:center;font-weight:800;font-size:1.3rem;color:#05070f;
+    background:linear-gradient(135deg,var(--a1),var(--a2));box-shadow:0 0 24px var(--glow)}
+  .model h3{display:flex;align-items:center;gap:.5rem;flex-wrap:wrap}
+  .pill{font-size:.68rem;padding:.12rem .55rem;border-radius:99px;border:1px solid var(--line);color:var(--muted);letter-spacing:.08em;text-transform:uppercase;font-weight:600}
+  .pill.local{border-color:hsl(var(--hue) 100% 70% / .6);color:var(--a1)}
+
+  /* Linha do tempo que se preenche ao rolar */
+  .timeline{position:relative;max-width:760px;padding-left:2.6rem;--p:0}
+  .timeline::before,.timeline::after{content:"";position:absolute;left:11px;top:6px;width:2px;border-radius:2px}
+  .timeline::before{bottom:6px;background:var(--line)}
+  .timeline::after{height:calc((100% - 12px) * var(--p));background:linear-gradient(var(--a1),var(--a2));box-shadow:0 0 14px var(--glow)}
+  .step{position:relative;padding-bottom:2.2rem}
+  .step:last-child{padding-bottom:0}
+  .step::before{content:"";position:absolute;left:-2.6rem;top:3px;width:24px;height:24px;border-radius:50%;background:var(--bg);border:2px solid var(--line);transition:all .4s}
+  .step.on::before{border-color:var(--a1);background:var(--a1);box-shadow:0 0 18px var(--a1)}
+  .step h3{margin-bottom:.25rem}
+  .step p{color:var(--muted)}
+
+  /* Sobre */
+  .about{display:grid;gap:2.2rem;grid-template-columns:1.25fr 1fr;align-items:start}
+  @media(max-width:800px){.about{grid-template-columns:1fr}}
   .about p{color:var(--muted)}
+  .about p+p{margin-top:1rem}
   .about strong{color:var(--text)}
   .facts{list-style:none;display:grid;gap:.7rem}
-  .facts li{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:.85rem 1rem;color:var(--muted);font-size:.95rem}
+  .facts li{background:var(--glass);border:1px solid var(--line);border-radius:14px;padding:.9rem 1.1rem;color:var(--muted);font-size:.95rem;backdrop-filter:blur(8px)}
   .facts b{color:var(--text);display:block}
-  .badge{display:inline-block;font-size:.75rem;padding:.15rem .55rem;border-radius:99px;border:1px solid var(--accent2);color:var(--accent2);margin-left:.5rem;vertical-align:middle}
+  .badge-dev{display:inline-block;font-size:.7rem;padding:.12rem .55rem;border-radius:99px;border:1px solid var(--a2);color:var(--a2);margin-left:.5rem;vertical-align:middle}
 
-  form.contact{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:1.6rem;max-width:640px}
-  label{display:block;font-weight:600;font-size:.92rem;margin:1rem 0 .4rem}
+  /* Galeria */
+  .gallery{display:grid;gap:1rem;grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
+  .shot{position:relative;aspect-ratio:4/3;border-radius:var(--radius);overflow:hidden;border:1px solid var(--line);display:grid;place-items:center;
+    background:linear-gradient(135deg,hsl(var(--hue) 70% 12%),hsl(calc(var(--hue) + 70) 70% 14%))}
+  .shot img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .8s}
+  .shot:hover img{transform:scale(1.07)}
+  .shot figcaption{position:absolute;left:0;right:0;bottom:0;padding:1.4rem 1rem .8rem;font-size:.88rem;background:linear-gradient(transparent,rgba(5,7,15,.85));z-index:2}
+  .shot .ph{color:var(--muted);font-size:.85rem;text-align:center;padding:1rem}
+
+  /* Contato */
+  form.contact{background:var(--glass);border:1px solid var(--line);border-radius:var(--radius);padding:1.7rem;max-width:660px;backdrop-filter:blur(12px)}
+  label{display:block;font-weight:600;font-size:.92rem;margin:1.1rem 0 .45rem}
   label:first-child{margin-top:0}
   .chips{display:flex;flex-wrap:wrap;gap:.5rem}
   .chips input{position:absolute;opacity:0;pointer-events:none}
-  .chips label{margin:0;font-weight:500;padding:.5rem .9rem;border:1px solid var(--line);border-radius:99px;cursor:pointer;color:var(--muted);background:var(--bg2);font-size:.9rem}
-  .chips input:checked+label{border-color:var(--accent);color:var(--text);background:rgba(110,168,255,.12)}
-  .chips input:focus-visible+label{outline:2px solid var(--accent);outline-offset:2px}
-  input[type=text],textarea{width:100%;padding:.75rem .9rem;border-radius:10px;border:1px solid var(--line);background:var(--bg2);color:var(--text);font:inherit}
-  textarea{min-height:110px;resize:vertical}
-  input[type=text]:focus,textarea:focus{outline:2px solid var(--accent);outline-offset:1px;border-color:transparent}
-  form .btn{margin-top:1.3rem;width:100%;justify-content:center}
-  .hint{color:var(--muted);font-size:.85rem;margin-top:.8rem}
+  .chips label{margin:0;font-weight:500;padding:.5rem .95rem;border:1px solid var(--line);border-radius:99px;cursor:pointer;color:var(--muted);background:rgba(5,7,15,.5);font-size:.9rem;transition:all .2s}
+  .chips label:hover{border-color:var(--a1)}
+  .chips input:checked+label{border-color:var(--a1);color:var(--text);background:hsl(var(--hue) 100% 60% / .16);box-shadow:0 0 18px var(--glow)}
+  .chips input:focus-visible+label{outline:2px solid var(--a1);outline-offset:2px}
+  input[type=text],textarea{width:100%;padding:.8rem .95rem;border-radius:12px;border:1px solid var(--line);background:rgba(5,7,15,.6);color:var(--text);font:inherit;transition:border-color .2s,box-shadow .2s}
+  textarea{min-height:112px;resize:vertical}
+  input[type=text]:focus,textarea:focus{outline:none;border-color:var(--a1);box-shadow:0 0 22px var(--glow)}
+  form .btn{margin-top:1.4rem;width:100%;justify-content:center}
+  .hint{color:var(--muted);font-size:.84rem;margin-top:.9rem}
 
-  footer{padding:36px 0;border-top:1px solid var(--line);color:var(--muted);font-size:.9rem}
+  footer{padding:40px 0;border-top:1px solid var(--line);color:var(--muted);font-size:.9rem;background:rgba(5,7,15,.5);backdrop-filter:blur(8px)}
   footer .wrap{display:flex;flex-wrap:wrap;gap:1rem;justify-content:space-between;align-items:center}
-  footer .links a{margin-left:1.2rem;text-decoration:none}
-  footer .links a:hover{color:var(--text)}
+  footer .links a{margin-left:1.2rem;text-decoration:none;transition:color .2s}
+  footer .links a:hover{color:var(--a1)}
 
-  .fab{position:fixed;right:18px;bottom:18px;z-index:20;width:58px;height:58px;border-radius:50%;background:var(--wa);display:grid;place-items:center;box-shadow:0 8px 24px rgba(0,0,0,.45)}
-  .fab svg{width:30px;height:30px;fill:#04210f}
-  :focus-visible{outline:2px solid var(--accent);outline-offset:2px}
-  @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+  .fab{position:fixed;right:20px;bottom:20px;z-index:45;width:60px;height:60px;border-radius:50%;background:var(--wa);display:grid;place-items:center;box-shadow:0 8px 28px rgba(0,0,0,.5)}
+  .fab::before{content:"";position:absolute;inset:0;border-radius:50%;border:2px solid var(--wa);animation:ring 2.2s infinite}
+  @keyframes ring{0%{transform:scale(1);opacity:.8}100%{transform:scale(1.7);opacity:0}}
+  .fab svg{width:31px;height:31px;fill:#04210f}
+  :focus-visible{outline:2px solid var(--a1);outline-offset:3px}
+
+  @media (prefers-reduced-motion:reduce){
+    html{scroll-behavior:auto}
+    *,*::before,*::after{animation:none!important;transition:none!important}
+    .js .rv{opacity:1;translate:none;filter:none}
+  }
 </style>
 </head>
 <body>
 
+<div class="progress" id="bar"></div>
+<div class="orbs" aria-hidden="true"><div class="orb o1"></div><div class="orb o2"></div><div class="orb o3"></div></div>
+<canvas id="net" aria-hidden="true"></canvas>
+<div class="gridfx" id="gridfx" aria-hidden="true"></div>
+<div class="vignette" aria-hidden="true"></div>
+<div class="cursor" id="cursor" aria-hidden="true"></div>
+
 <header class="top">
   <div class="wrap">
-    <a class="logo" href="#topo">Enzo<span>.</span>ia</a>
+    <a class="logo mono" href="#topo">MEIRELLES<span>.AI</span></a>
     <nav>
-      <a class="hide-sm" href="#servicos">O que faço</a>
+      <a class="hide-sm" href="#servicos">Serviços</a>
+      <a class="hide-sm" href="#modelos">Modelos</a>
+      <a class="hide-sm" href="#como">Método</a>
       <a class="hide-sm" href="#sobre">Sobre</a>
       <a href="#contato">Contato</a>
     </nav>
@@ -107,42 +246,72 @@
 <main id="topo">
   <div class="hero">
     <div class="wrap">
-      <span class="tag">🤖 Inteligência Artificial &amp; Automação</span>
-      <h1>Trabalho manual vira <em>trabalho automático</em>.</h1>
-      <p class="lead">Eu uso IA, agentes e automação para fazer sozinho o que sua empresa ainda faz na mão. Já automatizei a rotina inteira de uma empresa de contabilidade e levo o mesmo método para outros negócios.</p>
-      <div class="cta">
-        <a class="btn wa" data-wa="Olá, Enzo! Vim pelo seu site e quero conversar sobre uma solução de IA/automação." href="#contato">
-          <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16.04 3C8.84 3 3 8.83 3 16.02c0 2.3.6 4.54 1.74 6.51L3 29l6.65-1.7a13.03 13.03 0 0 0 6.39 1.63h.01c7.2 0 13.04-5.83 13.04-13.02C29.09 8.83 23.24 3 16.04 3Zm0 23.7h-.01a10.7 10.7 0 0 1-5.46-1.5l-.39-.23-3.95 1.01 1.05-3.84-.25-.4a10.6 10.6 0 0 1-1.63-5.68c0-5.9 4.8-10.7 10.7-10.7 2.86 0 5.54 1.11 7.56 3.13a10.6 10.6 0 0 1 3.13 7.57c0 5.9-4.8 10.64-10.75 10.64Zm5.87-8c-.32-.16-1.9-.94-2.2-1.04-.29-.11-.5-.16-.72.16-.21.32-.83 1.04-1.02 1.26-.19.21-.37.24-.7.08-.32-.16-1.35-.5-2.57-1.59a9.7 9.7 0 0 1-1.78-2.2c-.19-.32 0-.5.14-.66.14-.14.32-.37.48-.56.16-.19.21-.32.32-.54.1-.21.05-.4-.03-.56-.08-.16-.72-1.73-.98-2.37-.26-.62-.52-.54-.72-.55h-.61c-.21 0-.56.08-.85.4-.29.32-1.12 1.09-1.12 2.66s1.15 3.09 1.31 3.3c.16.21 2.26 3.45 5.47 4.84.76.33 1.36.53 1.83.68.77.24 1.47.21 2.02.13.62-.09 1.9-.78 2.17-1.53.27-.75.27-1.4.19-1.53-.08-.13-.29-.21-.61-.37Z"/></svg>
-          Falar no WhatsApp
-        </a>
-        <a class="btn" href="#servicos">Ver o que eu faço</a>
+      <div>
+        <span class="tag mono"><i></i> IA &amp; AUTOMAÇÃO · DISPONÍVEL PARA PROJETOS</span>
+        <h1>Trabalho manual vira <span class="grad">trabalho automático</span>.</h1>
+        <p class="lead">Eu uso IA, agentes e automação para fazer sozinho o que sua empresa ainda faz na mão. Já automatizei a rotina inteira de uma empresa de contabilidade e levo o mesmo método para outros negócios.</p>
+        <p class="typed-line mono">&gt; eu construo <b id="typed"></b><span class="caret"></span></p>
+        <div class="cta">
+          <a class="btn wa mag" href="#contato">
+            <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16.04 3C8.84 3 3 8.83 3 16.02c0 2.3.6 4.54 1.74 6.51L3 29l6.65-1.7a13.03 13.03 0 0 0 6.39 1.63h.01c7.2 0 13.04-5.83 13.04-13.02C29.09 8.83 23.24 3 16.04 3Zm5.87 15.7c-.32-.16-1.9-.94-2.2-1.04-.29-.11-.5-.16-.72.16-.21.32-.83 1.04-1.02 1.26-.19.21-.37.24-.7.08-.32-.16-1.35-.5-2.57-1.59a9.7 9.7 0 0 1-1.78-2.2c-.19-.32 0-.5.14-.66.14-.14.32-.37.48-.56.16-.19.21-.32.32-.54.1-.21.05-.4-.03-.56-.08-.16-.72-1.73-.98-2.37-.26-.62-.52-.54-.72-.55h-.61c-.21 0-.56.08-.85.4-.29.32-1.12 1.09-1.12 2.66s1.15 3.09 1.31 3.3c.16.21 2.26 3.45 5.47 4.84.76.33 1.36.53 1.83.68.77.24 1.47.21 2.02.13.62-.09 1.9-.78 2.17-1.53.27-.75.27-1.4.19-1.53-.08-.13-.29-.21-.61-.37Z"/></svg>
+            Falar no WhatsApp
+          </a>
+          <a class="btn mag" href="#servicos">Ver o que eu faço</a>
+        </div>
+      </div>
+
+      <div class="photo-box" id="photoBox">
+        <div class="photo-ring"></div>
+        <div class="photo" id="photo">
+          <span class="ini mono">EM</span>
+          <img src="assets/foto.jpg" alt="Foto de Enzo Meirelles" onload="this.parentNode.classList.add('has')" onerror="this.remove()">
+        </div>
+        <span class="float-chip mono c1">🧠 agentes</span>
+        <span class="float-chip mono c2">⚙️ automação</span>
+        <span class="float-chip mono c3">🤖 IA aplicada</span>
       </div>
     </div>
+    <div class="scroll-hint mono">scroll</div>
+  </div>
+
+  <div class="marquee" aria-label="Modelos de IA">
+    <div class="marquee-track" id="track"></div>
   </div>
 
   <section id="servicos">
     <div class="wrap">
-      <h2>O que eu faço</h2>
-      <p class="sub">Soluções de IA e automação feitas para o processo da sua empresa, do problema até estar rodando.</p>
+      <p class="eyebrow mono rv">// serviços</p>
+      <h2 class="rv">O que eu faço</h2>
+      <p class="sub rv">Soluções de IA e automação feitas para o processo da sua empresa, do problema até estar rodando.</p>
       <div class="grid">
-        <article class="card"><div class="ic">🤖</div><h3>Agentes de IA</h3><p>Agentes que leem, decidem e executam tarefas: classificar documentos, responder dúvidas, preencher sistemas.</p></article>
-        <article class="card"><div class="ic">⚙️</div><h3>Automação de processos</h3><p>Rotinas repetitivas, planilhas e conferências viram fluxos automáticos, sem digitação e sem retrabalho.</p></article>
-        <article class="card"><div class="ic">💬</div><h3>Atendimento com IA</h3><p>Respostas automáticas e inteligentes para clientes em comentários, mensagens e e-mail, no tom da sua marca.</p></article>
-        <article class="card"><div class="ic">🔗</div><h3>Integração de sistemas</h3><p>Conecto os sistemas que sua empresa já usa para os dados andarem sozinhos de um lugar para o outro.</p></article>
-        <article class="card"><div class="ic">🧠</div><h3>IA sob medida</h3><p>Modelos e ferramentas de IA aplicados ao seu caso, inclusive rodando localmente quando o dado é sensível.</p></article>
-        <article class="card"><div class="ic">📊</div><h3>Relatórios automáticos</h3><p>Números prontos no horário certo, sem ninguém montar planilha à mão.</p></article>
+        <article class="card tilt rv"><div class="ic">🤖</div><h3>Agentes de IA</h3><p>Agentes que leem, decidem e executam tarefas: classificar documentos, responder dúvidas, preencher sistemas.</p></article>
+        <article class="card tilt rv"><div class="ic">⚙️</div><h3>Automação de processos</h3><p>Rotinas repetitivas, planilhas e conferências viram fluxos automáticos, sem digitação e sem retrabalho.</p></article>
+        <article class="card tilt rv"><div class="ic">💬</div><h3>Atendimento com IA</h3><p>Respostas automáticas e inteligentes para clientes em comentários, mensagens e e-mail, no tom da sua marca.</p></article>
+        <article class="card tilt rv"><div class="ic">🔗</div><h3>Integração de sistemas</h3><p>Conecto os sistemas que sua empresa já usa para os dados andarem sozinhos de um lugar para o outro.</p></article>
+        <article class="card tilt rv"><div class="ic">🧠</div><h3>IA sob medida</h3><p>Modelos e ferramentas de IA aplicados ao seu caso, inclusive rodando localmente quando o dado é sensível.</p></article>
+        <article class="card tilt rv"><div class="ic">📊</div><h3>Relatórios automáticos</h3><p>Números prontos no horário certo, sem ninguém montar planilha à mão.</p></article>
       </div>
     </div>
   </section>
 
-  <section class="alt" id="como">
+  <section id="modelos">
     <div class="wrap">
-      <h2>Como eu trabalho</h2>
-      <p class="sub">Simples e sem enrolação.</p>
-      <div class="grid steps">
-        <div class="card"><h3>Você me conta a tarefa</h3><p>Descreva o que hoje é feito na mão e quanto tempo isso toma.</p></div>
-        <div class="card"><h3>Eu desenho e construo</h3><p>Monto a automação ou o agente e testo com dados reais antes de entregar.</p></div>
-        <div class="card"><h3>Entrego funcionando</h3><p>Fica rodando na sua rotina, com explicação de como usar e ajustar.</p></div>
+      <p class="eyebrow mono rv">// modelos de ia</p>
+      <h2 class="rv">Os modelos por trás das soluções</h2>
+      <p class="sub rv">Cada tarefa pede um modelo diferente. Escolho o que entrega melhor resultado, com o melhor custo e a privacidade que o seu caso exige.</p>
+      <div class="models" id="models"></div>
+    </div>
+  </section>
+
+  <section id="como">
+    <div class="wrap">
+      <p class="eyebrow mono rv">// método</p>
+      <h2 class="rv">Como eu trabalho</h2>
+      <p class="sub rv">Simples e sem enrolação. A linha acende conforme você desce.</p>
+      <div class="timeline" id="timeline">
+        <div class="step rv"><h3>1. Você me conta a tarefa</h3><p>Descreva o que hoje é feito na mão e quanto tempo isso toma.</p></div>
+        <div class="step rv"><h3>2. Eu desenho e construo</h3><p>Monto a automação ou o agente e testo com dados reais antes de entregar.</p></div>
+        <div class="step rv"><h3>3. Entrego funcionando</h3><p>Fica rodando na sua rotina, com explicação de como usar e ajustar.</p></div>
       </div>
     </div>
   </section>
@@ -150,30 +319,45 @@
   <section id="sobre">
     <div class="wrap about">
       <div>
-        <h2>Sobre mim</h2>
-        <p>Sou o <strong>Enzo Meirelles</strong>, analista de automação em uma empresa de contabilidade. Lá, automatizei os processos do dia a dia e vi de perto quanto tempo uma empresa perde com tarefa repetitiva.</p>
-        <p>Hoje foco em <strong>Inteligência Artificial aplicada</strong>: agentes, automações e ferramentas que resolvem problemas reais, não demonstrações bonitas.</p>
-        <p>Quem trabalha comigo fala direto comigo, do primeiro contato até a entrega.</p>
+        <p class="eyebrow mono rv">// sobre</p>
+        <h2 class="rv">Quem está por trás</h2>
+        <p class="rv">Sou o <strong>Enzo Meirelles</strong>, analista de automação em uma empresa de contabilidade. Lá, automatizei os processos do dia a dia e vi de perto quanto tempo uma empresa perde com tarefa repetitiva.</p>
+        <p class="rv">Hoje foco em <strong>Inteligência Artificial aplicada</strong>: agentes, automações e ferramentas que resolvem problemas reais, não demonstrações bonitas.</p>
+        <p class="rv">Quem trabalha comigo fala direto comigo, do primeiro contato até a entrega.</p>
       </div>
       <ul class="facts">
-        <li><b>Experiência</b>Automação de processos em contabilidade</li>
-        <li><b>Foco</b>IA aplicada, agentes e integração de sistemas</li>
-        <li><b>Projeto em andamento <span class="badge">em desenvolvimento</span></b>MRL.AI: IA que ajuda a responder comentários no Instagram</li>
-        <li><b>Atendo</b>Contabilidades e empresas de qualquer segmento</li>
+        <li class="rv"><b>Experiência</b>Automação de processos em contabilidade</li>
+        <li class="rv"><b>Foco</b>IA aplicada, agentes e integração de sistemas</li>
+        <li class="rv"><b>Projeto em andamento <span class="badge-dev mono">em desenvolvimento</span></b>MRL.AI: IA que ajuda a responder comentários no Instagram</li>
+        <li class="rv"><b>Atendo</b>Contabilidades e empresas de qualquer segmento</li>
       </ul>
     </div>
   </section>
 
-  <section class="alt" id="contato">
+  <section id="bastidores">
     <div class="wrap">
-      <h2>Vamos conversar</h2>
-      <p class="sub">Quer comprar uma solução ou só entender se dá para automatizar algo seu? Escolha o assunto, escreva em uma frase e a conversa abre no meu WhatsApp já com a mensagem pronta.</p>
+      <p class="eyebrow mono rv">// bastidores</p>
+      <h2 class="rv">Construindo na prática</h2>
+      <p class="sub rv">Fotos do trabalho por trás das automações.</p>
+      <div class="gallery">
+        <figure class="shot rv"><span class="ph mono">coloque assets/g1.jpg</span><img src="assets/g1.jpg" alt="Bastidores 1" onerror="this.remove()"><figcaption>Na bancada</figcaption></figure>
+        <figure class="shot rv"><span class="ph mono">coloque assets/g2.jpg</span><img src="assets/g2.jpg" alt="Bastidores 2" onerror="this.remove()"><figcaption>Construindo agentes</figcaption></figure>
+        <figure class="shot rv"><span class="ph mono">coloque assets/g3.jpg</span><img src="assets/g3.jpg" alt="Bastidores 3" onerror="this.remove()"><figcaption>Testando com dados reais</figcaption></figure>
+      </div>
+    </div>
+  </section>
 
-      <form class="contact" id="form" novalidate>
+  <section id="contato">
+    <div class="wrap">
+      <p class="eyebrow mono rv">// contato</p>
+      <h2 class="rv">Vamos conversar</h2>
+      <p class="sub rv">Quer comprar uma solução ou só entender se dá para automatizar algo seu? Escolha o assunto, escreva em uma frase e a conversa abre no meu WhatsApp já com a mensagem pronta.</p>
+
+      <form class="contact rv" id="form" novalidate>
         <label id="lbl-assunto">Assunto</label>
         <div class="chips" role="radiogroup" aria-labelledby="lbl-assunto">
           <input type="radio" name="assunto" id="a1" value="automatizar um processo da minha empresa" checked><label for="a1">Automatizar um processo</label>
-          <input type="radio" name="assunto" id="a2" value="criar um agente de IA" ><label for="a2">Agente de IA</label>
+          <input type="radio" name="assunto" id="a2" value="criar um agente de IA"><label for="a2">Agente de IA</label>
           <input type="radio" name="assunto" id="a3" value="IA para atendimento de clientes"><label for="a3">Atendimento com IA</label>
           <input type="radio" name="assunto" id="a4" value="outro assunto"><label for="a4">Outro</label>
         </div>
@@ -184,7 +368,7 @@
         <label for="msg">Conte rapidamente o que você precisa</label>
         <textarea id="msg" placeholder="Ex.: hoje minha equipe digita notas fiscais na mão e queria automatizar."></textarea>
 
-        <button class="btn wa" type="submit">
+        <button class="btn wa mag" type="submit">
           <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16.04 3C8.84 3 3 8.83 3 16.02c0 2.3.6 4.54 1.74 6.51L3 29l6.65-1.7a13.03 13.03 0 0 0 6.39 1.63h.01c7.2 0 13.04-5.83 13.04-13.02C29.09 8.83 23.24 3 16.04 3Zm5.87 15.7c-.32-.16-1.9-.94-2.2-1.04-.29-.11-.5-.16-.72.16-.21.32-.83 1.04-1.02 1.26-.19.21-.37.24-.7.08-.32-.16-1.35-.5-2.57-1.59a9.7 9.7 0 0 1-1.78-2.2c-.19-.32 0-.5.14-.66.14-.14.32-.37.48-.56.16-.19.21-.32.32-.54.1-.21.05-.4-.03-.56-.08-.16-.72-1.73-.98-2.37-.26-.62-.52-.54-.72-.55h-.61c-.21 0-.56.08-.85.4-.29.32-1.12 1.09-1.12 2.66s1.15 3.09 1.31 3.3c.16.21 2.26 3.45 5.47 4.84.76.33 1.36.53 1.83.68.77.24 1.47.21 2.02.13.62-.09 1.9-.78 2.17-1.53.27-.75.27-1.4.19-1.53-.08-.13-.29-.21-.61-.37Z"/></svg>
           Enviar pelo WhatsApp
         </button>
@@ -196,7 +380,7 @@
 
 <footer>
   <div class="wrap">
-    <span>© <span id="ano"></span> Enzo Meirelles</span>
+    <span class="mono">© <span id="ano"></span> MEIRELLES.AI · Enzo Meirelles</span>
     <span class="links">
       <a href="https://www.instagram.com/enzo.meirelles14/" target="_blank" rel="noopener">Instagram</a>
       <a href="https://www.threads.com/@enzo.meirelles14" target="_blank" rel="noopener">Threads</a>
@@ -212,41 +396,199 @@
   // ===== CONFIGURE AQUI =====
   // Número com código do país + DDD, só dígitos. Ex.: Brasil, DDD 11 -> "5511999999999"
   const WHATSAPP_NUMERO = "55XXXXXXXXXXX";
+  // Modelos de IA mostrados no site: edite, apague ou acrescente.
+  const MODELOS = [
+    { n: "Claude",   l: "C", t: "Nuvem", d: "Raciocínio, agentes e textos longos com muita precisão." },
+    { n: "GPT",      l: "G", t: "Nuvem", d: "Uso geral, ótimo para assistentes e automações do dia a dia." },
+    { n: "Gemini",   l: "G", t: "Nuvem", d: "Forte com imagens, documentos e conteúdo multimodal." },
+    { n: "Llama",    l: "L", t: "Local", d: "Modelo aberto que pode rodar na sua própria máquina." },
+    { n: "Qwen",     l: "Q", t: "Local", d: "Roda localmente via Ollama: o dado não sai da empresa." },
+    { n: "Mistral",  l: "M", t: "Local", d: "Leve e rápido para tarefas específicas e de alto volume." }
+  ];
   // ==========================
 
-  const base = "https://wa.me/" + WHATSAPP_NUMERO + "?text=";
-  const abrir = (texto) => window.open(base + encodeURIComponent(texto), "_blank", "noopener");
+  const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const fine = matchMedia("(hover:hover) and (pointer:fine)").matches;
+  const root = document.documentElement;
+  root.classList.add("js");
+  const $ = (s, c = document) => c.querySelector(s);
+  const $$ = (s, c = document) => [...c.querySelectorAll(s)];
 
   document.getElementById("ano").textContent = new Date().getFullYear();
 
-  // botão do hero: leva ao formulário
-  document.querySelectorAll("[data-wa]").forEach(el => {
-    el.addEventListener("click", () => { setTimeout(() => document.getElementById("nome").focus({preventScroll:true}), 400); });
-  });
+  /* ---------- modelos de IA (faixa + cards) ---------- */
+  const esc = s => s.replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+  const faixa = MODELOS.map(m => `<span><b>◆</b>${esc(m.n).toUpperCase()}</span>`).join("");
+  $("#track").innerHTML = faixa + faixa;
+  $("#models").innerHTML = MODELOS.map(m => `
+    <article class="card tilt rv model">
+      <div class="badge mono">${esc(m.l)}</div>
+      <div><h3>${esc(m.n)} <span class="pill mono ${m.t === "Local" ? "local" : ""}">${esc(m.t)}</span></h3><p>${esc(m.d)}</p></div>
+    </article>`).join("");
 
-  document.getElementById("form").addEventListener("submit", (e) => {
-    e.preventDefault();
-    const nome = document.getElementById("nome").value.trim();
-    const msg = document.getElementById("msg").value.trim();
-    const assunto = document.querySelector('input[name="assunto"]:checked').value;
+  /* ---------- estado de mouse e scroll ---------- */
+  let tmx = innerWidth / 2, tmy = innerHeight / 3, mx = tmx, my = tmy;
+  let hue = 210, targetHue = 210, lastY = scrollY, vel = 0;
+  const bar = $("#bar"), cursor = $("#cursor"), gridfx = $("#gridfx");
+  const orbs = $$(".orb"), photo = $("#photo"), photoBox = $("#photoBox"), timeline = $("#timeline");
 
-    let texto = "Olá, Enzo! " + (nome ? "Meu nome é " + nome + ". " : "") +
-      "Vim pelo seu site e quero conversar sobre: " + assunto + ".";
-    if (msg) texto += "\n\n" + msg;
+  function onScroll() {
+    const max = root.scrollHeight - innerHeight;
+    const sp = max > 0 ? scrollY / max : 0;
+    bar.style.transform = "scaleX(" + sp + ")";
+    targetHue = 205 + sp * 120;          // azul -> roxo -> magenta ao descer
+    const r = timeline.getBoundingClientRect();
+    const p = Math.min(1, Math.max(0, (innerHeight * .65 - r.top) / r.height));
+    timeline.style.setProperty("--p", p.toFixed(3));
+    $$(".step", timeline).forEach(s => s.classList.toggle("on", s.getBoundingClientRect().top < innerHeight * .65));
+  }
+  addEventListener("scroll", onScroll, { passive: true });
+  addEventListener("resize", () => { onScroll(); sizeCanvas(); });
 
-    if (WHATSAPP_NUMERO.includes("X")) {
-      alert("Falta configurar o número do WhatsApp no arquivo index.html (WHATSAPP_NUMERO).");
-      return;
+  if (fine) {
+    addEventListener("pointermove", e => { tmx = e.clientX; tmy = e.clientY; cursor.classList.add("on"); }, { passive: true });
+    document.addEventListener("pointerleave", () => cursor.classList.remove("on"));
+  }
+
+  /* ---------- rede neural no fundo (reage ao mouse e ao scroll) ---------- */
+  const cv = $("#net"), ctx = cv.getContext("2d");
+  let W = 0, H = 0, dpr = 1, nodes = [];
+  function sizeCanvas() {
+    dpr = Math.min(devicePixelRatio || 1, 2);
+    W = innerWidth; H = innerHeight;
+    cv.width = W * dpr; cv.height = H * dpr;
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    const n = Math.round(Math.min(120, Math.max(36, (W * H) / (W < 700 ? 16000 : 13000))));
+    nodes = Array.from({ length: n }, () => ({
+      x: Math.random() * W, y: Math.random() * H,
+      vx: (Math.random() - .5) * .35, vy: (Math.random() - .5) * .35,
+      z: .35 + Math.random() * .65, r: 1 + Math.random() * 1.6, alt: Math.random() < .3
+    }));
+  }
+  const LINK = 135, REPEL = 150;
+  function draw() {
+    ctx.clearRect(0, 0, W, H);
+    for (const p of nodes) {
+      p.x += p.vx; p.y += p.vy - vel * .22 * p.z;   // o scroll "puxa" os nós (profundidade)
+      const dx = p.x - mx, dy = p.y - my, d = Math.hypot(dx, dy);
+      if (fine && d < REPEL && d > .1) { const f = (1 - d / REPEL) * 1.6; p.x += dx / d * f; p.y += dy / d * f; }
+      if (p.x < -20) p.x = W + 20; else if (p.x > W + 20) p.x = -20;
+      if (p.y < -20) p.y = H + 20; else if (p.y > H + 20) p.y = -20;
     }
+    ctx.lineWidth = 1;
+    for (let i = 0; i < nodes.length; i++) {
+      const a = nodes[i];
+      for (let j = i + 1; j < nodes.length; j++) {
+        const b = nodes[j], d = Math.hypot(a.x - b.x, a.y - b.y);
+        if (d < LINK) {
+          ctx.strokeStyle = `hsla(${hue},95%,68%,${(1 - d / LINK) * .38})`;
+          ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y); ctx.stroke();
+        }
+      }
+      if (fine) {
+        const d = Math.hypot(a.x - mx, a.y - my);
+        if (d < 190) {
+          ctx.strokeStyle = `hsla(${hue + 70},100%,75%,${(1 - d / 190) * .75})`;
+          ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(mx, my); ctx.stroke();
+        }
+      }
+    }
+    for (const p of nodes) {
+      ctx.fillStyle = `hsla(${p.alt ? hue + 70 : hue},100%,${p.alt ? 78 : 72}%,${.45 + p.z * .5})`;
+      ctx.shadowColor = `hsl(${hue},100%,65%)`; ctx.shadowBlur = 8 * p.z;
+      ctx.beginPath(); ctx.arc(p.x, p.y, p.r * p.z + .4, 0, 6.2832); ctx.fill();
+    }
+    ctx.shadowBlur = 0;
+  }
+
+  /* ---------- laço principal ---------- */
+  function frame() {
+    mx += (tmx - mx) * .14; my += (tmy - my) * .14;
+    if (Math.abs(targetHue - hue) > .05) { hue += (targetHue - hue) * .06; root.style.setProperty("--hue", hue.toFixed(1)); }
+    const dy = scrollY - lastY; lastY = scrollY; vel += (dy - vel) * .18;
+
+    const nx = (mx / W - .5), ny = (my / H - .5);
+    orbs.forEach((o, i) => {
+      const k = (i + 1) * 26;
+      o.style.transform = `translate3d(${-nx * k}px, ${-ny * k - scrollY * .06 * (i + 1) * .5}px, 0)`;
+    });
+    gridfx.style.setProperty("--cx", mx + "px"); gridfx.style.setProperty("--cy", my + "px");
+    cursor.style.transform = `translate3d(${mx}px, ${my}px, 0)`;
+    photo.style.transform = `translate3d(${nx * 14}px, ${ny * 14}px, 0) rotateY(${nx * 10}deg) rotateX(${-ny * 10}deg)`;
+    draw();
+    requestAnimationFrame(frame);
+  }
+  sizeCanvas(); onScroll();
+  if (reduce) { draw(); } else { requestAnimationFrame(frame); }
+
+  /* ---------- revelar ao rolar ---------- */
+  const io = new IntersectionObserver(es => es.forEach(e => {
+    if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); }
+  }), { threshold: .12, rootMargin: "0px 0px -6% 0px" });
+  $$(".rv").forEach((el, i) => { el.style.transitionDelay = (i % 3) * 90 + "ms"; io.observe(el); });
+
+  /* ---------- menu: seção ativa ---------- */
+  const links = $$("nav a");
+  const so = new IntersectionObserver(es => es.forEach(e => {
+    if (e.isIntersecting) links.forEach(a => a.classList.toggle("act", a.getAttribute("href") === "#" + e.target.id));
+  }), { rootMargin: "-45% 0px -50% 0px" });
+  $$("section[id]").forEach(s => so.observe(s));
+
+  /* ---------- cards: brilho + inclinação 3D ---------- */
+  if (fine && !reduce) {
+    document.addEventListener("pointermove", e => {
+      const c = e.target.closest && e.target.closest(".tilt");
+      $$(".tilt.hot").forEach(t => { if (t !== c) { t.classList.remove("hot"); t.style.transform = ""; } });
+      if (!c) return;
+      c.classList.add("hot");
+      const r = c.getBoundingClientRect(), px = (e.clientX - r.left) / r.width, py = (e.clientY - r.top) / r.height;
+      c.style.setProperty("--mx", px * 100 + "%"); c.style.setProperty("--my", py * 100 + "%");
+      c.style.transform = `perspective(800px) rotateX(${(.5 - py) * 9}deg) rotateY(${(px - .5) * 11}deg) translateZ(0)`;
+    }, { passive: true });
+
+    /* botões magnéticos */
+    $$(".mag").forEach(b => {
+      b.addEventListener("pointermove", e => {
+        const r = b.getBoundingClientRect();
+        b.style.transform = `translate(${(e.clientX - r.left - r.width / 2) * .22}px, ${(e.clientY - r.top - r.height / 2) * .3}px)`;
+      });
+      b.addEventListener("pointerleave", () => { b.style.transform = ""; });
+    });
+  }
+
+  /* ---------- texto digitando ---------- */
+  const palavras = ["agentes de IA", "automação de processos", "atendimento com IA", "IA sob medida", "rotinas que rodam sozinhas"];
+  const alvo = $("#typed");
+  if (reduce) { alvo.textContent = palavras[0]; }
+  else {
+    let w = 0, c = 0, del = false;
+    (function tick() {
+      const pal = palavras[w];
+      c += del ? -1 : 1;
+      alvo.textContent = pal.slice(0, c);
+      let t = del ? 35 : 70;
+      if (!del && c === pal.length) { del = true; t = 1500; }
+      else if (del && c === 0) { del = false; w = (w + 1) % palavras.length; t = 350; }
+      setTimeout(tick, t);
+    })();
+  }
+
+  /* ---------- WhatsApp ---------- */
+  const base = "https://wa.me/" + WHATSAPP_NUMERO + "?text=";
+  const abrir = texto => window.open(base + encodeURIComponent(texto), "_blank", "noopener");
+  const semNumero = () => WHATSAPP_NUMERO.includes("X");
+
+  $("#form").addEventListener("submit", e => {
+    e.preventDefault();
+    const nome = $("#nome").value.trim(), msg = $("#msg").value.trim();
+    const assunto = $('input[name="assunto"]:checked').value;
+    let texto = "Olá, Enzo! " + (nome ? "Meu nome é " + nome + ". " : "") + "Vim pelo seu site e quero conversar sobre: " + assunto + ".";
+    if (msg) texto += "\n\n" + msg;
+    if (semNumero()) { alert("Falta configurar o número do WhatsApp no arquivo index.html (WHATSAPP_NUMERO)."); return; }
     abrir(texto);
   });
-
-  // botão flutuante: abre direto com mensagem padrão se o número estiver configurado
-  document.getElementById("fab").addEventListener("click", (e) => {
-    if (!WHATSAPP_NUMERO.includes("X")) {
-      e.preventDefault();
-      abrir("Olá, Enzo! Vim pelo seu site e quero conversar sobre uma solução de IA/automação.");
-    }
+  $("#fab").addEventListener("click", e => {
+    if (!semNumero()) { e.preventDefault(); abrir("Olá, Enzo! Vim pelo seu site e quero conversar sobre uma solução de IA/automação."); }
   });
 </script>
 </body>

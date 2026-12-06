@@ -1,0 +1,9 @@
+Coloque suas fotos aqui, com estes nomes exatos:
+
+  foto.jpg  -> sua foto de perfil (aparece redonda no topo do site; quadrada fica melhor)
+  g1.jpg    -> galeria "Na bancada"
+  g2.jpg    -> galeria "Construindo agentes"
+  g3.jpg    -> galeria "Testando com dados reais"
+
+Sem as fotos, o site mostra as iniciais "EM" e um quadro vazio no lugar. Nao da erro.
+Dica: use imagens com ate 300 KB para o site carregar rapido.
