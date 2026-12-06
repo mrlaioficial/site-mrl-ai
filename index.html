@@ -97,14 +97,10 @@
   @keyframes blink{50%{opacity:0}}
 
   .photo-box{position:relative;width:100%;aspect-ratio:1;justify-self:center;max-width:340px}
-  .photo-ring{position:absolute;inset:-6px;border-radius:50%;background:conic-gradient(from 0deg,var(--a1),var(--a2),transparent 60%,var(--a1));animation:spin 8s linear infinite;filter:blur(.5px)}
-  .photo-ring::after{content:"";position:absolute;inset:6px;border-radius:50%;background:var(--bg)}
-  .photo{position:absolute;inset:0;border-radius:50%;overflow:hidden;display:grid;place-items:center;background:linear-gradient(135deg,#0d1530,#1a1040);
-    box-shadow:0 0 70px var(--glow);will-change:transform}
-  .photo img{width:100%;height:100%;object-fit:cover;object-position:50% 45%;display:block}
-  .photo .ini{position:absolute;font-size:4.2rem;font-weight:800;letter-spacing:.06em;background:linear-gradient(135deg,var(--a1),var(--a2));-webkit-background-clip:text;background-clip:text;color:transparent}
-  .photo.has img{position:relative;z-index:1}
-  .photo.has .ini{display:none}
+  .photo-ring{position:absolute;inset:-5%;border-radius:50%;border:1px dashed hsl(var(--hue) 100% 70% / .35);animation:spin 40s linear infinite}
+  .photo-ring::after{content:"";position:absolute;inset:9%;border-radius:50%;border:1px solid hsl(calc(var(--hue) + 70) 100% 70% / .25)}
+  .photo{position:absolute;inset:0;will-change:transform}
+  .photo canvas{width:100%;height:100%;display:block}
   .float-chip{position:absolute;padding:.4rem .8rem;border-radius:99px;font-size:.78rem;background:var(--glass);border:1px solid var(--line);backdrop-filter:blur(10px);white-space:nowrap;animation:bob 5s ease-in-out infinite}
   .float-chip.c1{left:-14%;top:12%}
   .float-chip.c2{right:-2%;top:48%;animation-delay:-1.6s}
@@ -254,7 +250,7 @@
       <div class="photo-box" id="photoBox">
         <div class="photo-ring"></div>
         <div class="photo" id="photo">
-          <span class="ini mono">EM</span>
+          <canvas id="core" role="img" aria-label="Núcleo de IA animado: rede de nós conectados girando"></canvas>
         </div>
         <span class="float-chip mono c1">🧠 agentes</span>
         <span class="float-chip mono c2">⚙️ automação</span>
@@ -413,13 +409,14 @@
     const sp = max > 0 ? scrollY / max : 0;
     bar.style.transform = "scaleX(" + sp + ")";
     targetHue = 205 + sp * 120;          // azul -> roxo -> magenta ao descer
+    if (scrollY < 300) $$("nav a.act").forEach(a => a.classList.remove("act"));
     const r = timeline.getBoundingClientRect();
     const p = Math.min(1, Math.max(0, (innerHeight * .65 - r.top) / r.height));
     timeline.style.setProperty("--p", p.toFixed(3));
     $$(".step", timeline).forEach(s => s.classList.toggle("on", s.getBoundingClientRect().top < innerHeight * .65));
   }
   addEventListener("scroll", onScroll, { passive: true });
-  addEventListener("resize", () => { onScroll(); sizeCanvas(); });
+  addEventListener("resize", () => { onScroll(); sizeCanvas(); sizeCore(); });
 
   if (fine) {
     addEventListener("pointermove", e => { tmx = e.clientX; tmy = e.clientY; cursor.classList.add("on"); }, { passive: true });
@@ -477,8 +474,75 @@
     ctx.shadowBlur = 0;
   }
 
+  /* ---------- núcleo de IA (esfera 3D de nós, reage ao mouse e ao scroll) ---------- */
+  const coreEl = $("#core"), cctx = coreEl.getContext("2d");
+  let CS = 0, ay = 0, ax = .3;
+  const cpts = [], cedges = [], signals = [];
+  (function () {
+    const N = 150, gr = Math.PI * (3 - Math.sqrt(5));
+    for (let i = 0; i < N; i++) { const y = 1 - (i / (N - 1)) * 2, r = Math.sqrt(1 - y * y), th = gr * i; cpts.push({ x: Math.cos(th) * r, y, z: Math.sin(th) * r }); }
+    for (let i = 0; i < N; i++) for (let j = i + 1; j < N; j++) {
+      const a = cpts[i], b = cpts[j];
+      if (Math.hypot(a.x - b.x, a.y - b.y, a.z - b.z) < .36) cedges.push([i, j]);
+    }
+  })();
+  function sizeCore() {
+    const s = coreEl.clientWidth, d = Math.min(devicePixelRatio || 1, 2);
+    CS = s; coreEl.width = s * d; coreEl.height = s * d; cctx.setTransform(d, 0, 0, d, 0, 0);
+  }
+  function drawCore(t, nx, ny) {
+    if (!CS) return;
+    const s = CS, cx = s / 2, R = s * .34;
+    cctx.clearRect(0, 0, s, s);
+    ay += .0045 + nx * .01 + vel * .0016;
+    ax += ((.28 + ny * .9) - ax) * .05;
+
+    const pulse = .85 + .15 * Math.sin(t / 650);
+    const g = cctx.createRadialGradient(cx, cx, 0, cx, cx, R * 1.3);
+    g.addColorStop(0, `hsla(${hue + 35},100%,72%,${.6 * pulse})`);
+    g.addColorStop(.3, `hsla(${hue},100%,60%,.2)`);
+    g.addColorStop(1, `hsla(${hue},100%,60%,0)`);
+    cctx.fillStyle = g; cctx.beginPath(); cctx.arc(cx, cx, R * 1.3, 0, 6.2832); cctx.fill();
+
+    const ca = Math.cos(ay), sa = Math.sin(ay), cb = Math.cos(ax), sb = Math.sin(ax);
+    const P = cpts.map(p => {
+      let x = p.x * ca + p.z * sa, z = -p.x * sa + p.z * ca;
+      const y = p.y * cb - z * sb; z = p.y * sb + z * cb;
+      const k = 1 / (1 - z * .26);
+      return { x: cx + x * R * k, y: cx + y * R * k, d: (z + 1) / 2 };
+    });
+
+    cctx.lineWidth = 1;
+    for (const [i, j] of cedges) {
+      const a = P[i], b = P[j], d = (a.d + b.d) / 2;
+      cctx.strokeStyle = `hsla(${hue + d * 40},100%,${62 + d * 14}%,${.05 + d * d * .6})`;
+      cctx.beginPath(); cctx.moveTo(a.x, a.y); cctx.lineTo(b.x, b.y); cctx.stroke();
+    }
+
+    if (signals.length < 7 && Math.random() < .06) signals.push({ e: cedges[(Math.random() * cedges.length) | 0], u: 0, v: .018 + Math.random() * .02 });
+    for (let k = signals.length - 1; k >= 0; k--) {
+      const sg = signals[k]; sg.u += sg.v;
+      if (sg.u >= 1) { signals.splice(k, 1); continue; }
+      const a = P[sg.e[0]], b = P[sg.e[1]], x = a.x + (b.x - a.x) * sg.u, y = a.y + (b.y - a.y) * sg.u;
+      cctx.fillStyle = `hsla(${hue + 70},100%,85%,${.35 + ((a.d + b.d) / 2) * .65})`;
+      cctx.shadowColor = `hsl(${hue + 70},100%,70%)`; cctx.shadowBlur = 12;
+      cctx.beginPath(); cctx.arc(x, y, 2.4, 0, 6.2832); cctx.fill();
+    }
+    cctx.shadowBlur = 0;
+
+    P.forEach((p, i) => {
+      cctx.fillStyle = `hsla(${i % 6 === 0 ? hue + 70 : hue},100%,${70 + p.d * 14}%,${.25 + p.d * .75})`;
+      cctx.beginPath(); cctx.arc(p.x, p.y, .8 + p.d * 2.4, 0, 6.2832); cctx.fill();
+    });
+
+    cctx.fillStyle = `hsla(${hue + 35},100%,92%,${.8 * pulse})`;
+    cctx.shadowColor = `hsl(${hue + 35},100%,70%)`; cctx.shadowBlur = 24;
+    cctx.beginPath(); cctx.arc(cx, cx, 4 + 1.5 * pulse, 0, 6.2832); cctx.fill();
+    cctx.shadowBlur = 0;
+  }
+
   /* ---------- laço principal ---------- */
-  function frame() {
+  function frame(t) {
     mx += (tmx - mx) * .14; my += (tmy - my) * .14;
     if (Math.abs(targetHue - hue) > .05) { hue += (targetHue - hue) * .06; root.style.setProperty("--hue", hue.toFixed(1)); }
     const dy = scrollY - lastY; lastY = scrollY; vel += (dy - vel) * .18;
@@ -492,10 +556,11 @@
     cursor.style.transform = `translate3d(${mx}px, ${my}px, 0)`;
     photo.style.transform = `translate3d(${nx * 14}px, ${ny * 14}px, 0) rotateY(${nx * 10}deg) rotateX(${-ny * 10}deg)`;
     draw();
+    drawCore(t, nx, ny);
     requestAnimationFrame(frame);
   }
-  sizeCanvas(); onScroll();
-  if (reduce) { draw(); } else { requestAnimationFrame(frame); }
+  sizeCanvas(); sizeCore(); onScroll();
+  if (reduce) { draw(); drawCore(0, 0, 0); } else { requestAnimationFrame(frame); }
 
   /* ---------- revelar ao rolar ---------- */
   const io = new IntersectionObserver(es => es.forEach(e => {
