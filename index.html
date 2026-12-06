@@ -52,12 +52,17 @@
   .cursor{position:fixed;left:0;top:0;width:360px;height:360px;margin:-180px 0 0 -180px;border-radius:50%;z-index:0;pointer-events:none;
     background:radial-gradient(circle,hsl(var(--hue) 100% 60% / .3),transparent 65%);mix-blend-mode:screen;opacity:0;transition:opacity .4s}
   .cursor.on{opacity:1}
-  .cdot,.cring{position:fixed;left:0;top:0;z-index:70;pointer-events:none;border-radius:50%;opacity:0;transition:opacity .3s,width .25s,height .25s,margin .25s,background .25s,border-color .25s}
-  .cdot{width:8px;height:8px;margin:-4px 0 0 -4px;background:var(--a1);box-shadow:0 0 14px var(--a1),0 0 30px var(--glow)}
-  .cring{width:38px;height:38px;margin:-19px 0 0 -19px;border:2px solid var(--a1);box-shadow:0 0 18px var(--glow),inset 0 0 12px var(--glow)}
-  .cdot.on,.cring.on{opacity:1}
-  .cring.big{width:64px;height:64px;margin:-32px 0 0 -32px;background:hsl(var(--hue) 100% 60% / .12);border-color:var(--a2)}
-  .cring.down{width:26px;height:26px;margin:-13px 0 0 -13px;background:hsl(var(--hue) 100% 65% / .3)}
+  .cai{position:fixed;left:0;top:0;z-index:70;pointer-events:none;opacity:0;transition:opacity .3s}
+  .cai.on{opacity:1}
+  .cai .orb2{position:absolute;left:-9px;top:-9px;width:18px;height:18px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff,var(--a1) 45%,var(--a2));box-shadow:0 0 16px var(--a1),0 0 38px var(--glow);animation:thinking 1.6s ease-in-out infinite;transition:transform .25s}
+  .cai.big .orb2{transform:scale(1.6)}
+  .cai.down .orb2{transform:scale(.7)}
+  @keyframes thinking{50%{box-shadow:0 0 22px var(--a2),0 0 52px var(--glow)}}
+  .cai .sat{position:absolute;left:-3px;top:-3px;width:6px;height:6px;border-radius:50%;background:var(--a2);box-shadow:0 0 8px var(--a2);animation:orbit 1.8s linear infinite}
+  .cai .sat.s2{animation-duration:2.9s;animation-direction:reverse;background:var(--a1);box-shadow:0 0 8px var(--a1)}
+  @keyframes orbit{from{transform:rotate(0) translateX(21px)}to{transform:rotate(360deg) translateX(21px)}}
+  .cai .clab{position:absolute;left:20px;top:14px;font-size:.7rem;letter-spacing:.14em;text-transform:uppercase;white-space:nowrap;padding:.15rem .55rem;border-radius:99px;background:rgba(5,7,15,.78);border:1px solid var(--line);color:var(--a1);font-weight:600}
+  html.ai-cursor,html.ai-cursor *{cursor:none!important}
   .progress{position:fixed;left:0;top:0;height:3px;width:100%;z-index:50;transform-origin:0 50%;transform:scaleX(0);
     background:linear-gradient(90deg,var(--a1),var(--a2));box-shadow:0 0 12px var(--glow)}
   main,header.top,footer{position:relative;z-index:2}
@@ -222,8 +227,7 @@
 <div class="gridfx" id="gridfx" aria-hidden="true"></div>
 <div class="vignette" aria-hidden="true"></div>
 <div class="cursor" id="cursor" aria-hidden="true"></div>
-<div class="cring" id="cring" aria-hidden="true"></div>
-<div class="cdot" id="cdot" aria-hidden="true"></div>
+<div class="cai" id="cai" aria-hidden="true"><i class="sat s1"></i><i class="sat s2"></i><i class="orb2"></i><b class="clab mono" id="clab">IA</b></div>
 
 <header class="top">
   <div class="wrap">
@@ -409,7 +413,7 @@
   /* ---------- estado de mouse e scroll ---------- */
   let tmx = innerWidth / 2, tmy = innerHeight / 3, mx = tmx, my = tmy;
   let hue = 210, targetHue = 210, lastY = scrollY, vel = 0;
-  const bar = $("#bar"), cursor = $("#cursor"), cring = $("#cring"), cdot = $("#cdot"), gridfx = $("#gridfx");
+  const bar = $("#bar"), cursor = $("#cursor"), cai = $("#cai"), clab = $("#clab"), gridfx = $("#gridfx");
   const orbs = $$(".orb"), photo = $("#photo"), photoBox = $("#photoBox"), timeline = $("#timeline");
 
   function onScroll() {
@@ -429,13 +433,17 @@
   if (fine) {
     addEventListener("pointermove", e => {
       tmx = e.clientX; tmy = e.clientY;
-      [cursor, cring, cdot].forEach(c => c.classList.add("on"));
-      const alvo = e.target.closest && e.target.closest("a,button,label,input,textarea,.tilt");
-      cring.classList.toggle("big", !!alvo);
+      [cursor, cai].forEach(c => c.classList.add("on"));
+      root.classList.add("ai-cursor");
+      const alvo = e.target.closest ? e.target.closest("a,button,label,input,textarea,.tilt") : null;
+      let txt = "IA";
+      if (alvo) txt = alvo.matches("input,textarea") ? "digite" : alvo.matches(".tilt") ? "analisando" : "clique";
+      if (clab.textContent !== txt) clab.textContent = txt;
+      cai.classList.toggle("big", !!alvo);
     }, { passive: true });
-    document.addEventListener("pointerleave", () => [cursor, cring, cdot].forEach(c => c.classList.remove("on")));
-    addEventListener("pointerdown", () => cring.classList.add("down"));
-    addEventListener("pointerup", () => cring.classList.remove("down"));
+    document.addEventListener("pointerleave", () => [cursor, cai].forEach(c => c.classList.remove("on")));
+    addEventListener("pointerdown", () => cai.classList.add("down"));
+    addEventListener("pointerup", () => cai.classList.remove("down"));
   }
 
   /* ---------- rede neural no fundo (reage ao mouse e ao scroll) ---------- */
@@ -459,7 +467,7 @@
     for (const p of nodes) {
       p.x += p.vx; p.y += p.vy - vel * .22 * p.z;   // o scroll "puxa" os nós (profundidade)
       const dx = p.x - mx, dy = p.y - my, d = Math.hypot(dx, dy);
-      if (fine && d < REPEL && d > .1) { const f = (1 - d / REPEL) * 1.6; p.x += dx / d * f; p.y += dy / d * f; }
+      if (fine && d < REPEL && d > .1) { const f = d < 55 ? (1 - d / 55) * 1.4 : -(1 - d / REPEL) * .55; p.x += dx / d * f; p.y += dy / d * f; }
       if (p.x < -20) p.x = W + 20; else if (p.x > W + 20) p.x = -20;
       if (p.y < -20) p.y = H + 20; else if (p.y > H + 20) p.y = -20;
     }
@@ -487,6 +495,12 @@
       ctx.beginPath(); ctx.arc(p.x, p.y, p.r * p.z + .4, 0, 6.2832); ctx.fill();
     }
     ctx.shadowBlur = 0;
+    if (fine && cursor.classList.contains("on")) {
+      const pu = .8 + .2 * Math.sin(performance.now() / 300);
+      const g = ctx.createRadialGradient(mx, my, 0, mx, my, 52);
+      g.addColorStop(0, `hsla(${hue + 35},100%,80%,${.5 * pu})`); g.addColorStop(1, `hsla(${hue},100%,60%,0)`);
+      ctx.fillStyle = g; ctx.beginPath(); ctx.arc(mx, my, 52, 0, 6.2832); ctx.fill();
+    }
   }
 
   /* ---------- núcleo de IA (esfera 3D de nós, reage ao mouse e ao scroll) ---------- */
@@ -558,7 +572,7 @@
 
   /* ---------- laço principal ---------- */
   function frame(t) {
-    mx += (tmx - mx) * .14; my += (tmy - my) * .14;
+    mx += (tmx - mx) * .38; my += (tmy - my) * .38;
     if (Math.abs(targetHue - hue) > .05) { hue += (targetHue - hue) * .06; root.style.setProperty("--hue", hue.toFixed(1)); }
     const dy = scrollY - lastY; lastY = scrollY; vel += (dy - vel) * .18;
 
@@ -569,8 +583,7 @@
     });
     gridfx.style.setProperty("--cx", mx + "px"); gridfx.style.setProperty("--cy", my + "px");
     cursor.style.transform = `translate3d(${mx}px, ${my}px, 0)`;
-    cring.style.transform = `translate3d(${mx}px, ${my}px, 0)`;
-    cdot.style.transform = `translate3d(${tmx}px, ${tmy}px, 0)`;
+    cai.style.transform = `translate3d(${mx}px, ${my}px, 0)`;
     photo.style.transform = `translate3d(${nx * 14}px, ${ny * 14}px, 0) rotateY(${nx * 10}deg) rotateX(${-ny * 10}deg)`;
     draw();
     drawCore(t, nx, ny);
