@@ -18,7 +18,7 @@ Formato: código do país + DDD + número, só dígitos. Exemplo (Brasil, DDD 11
 ## 1b. Modelos de IA e nome
 
 - **Modelos de IA:** edite a lista `MODELOS` no início do script do `index.html`. Deixe só os que você realmente usa.
-- **Nome da marca:** hoje é `MEIRELLES.AI`. Para trocar, busque esse texto no `index.html` (logo e rodapé).
+- **Nome da marca:** hoje é `MRL.AI`. Para trocar, busque `MRL` e `.AI` no `index.html` (logo e rodapé).
 
 ## Efeitos
 
