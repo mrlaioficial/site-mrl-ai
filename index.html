@@ -50,8 +50,14 @@
     opacity:.9}
   .vignette{position:fixed;inset:0;z-index:0;pointer-events:none;background:radial-gradient(ellipse at center,transparent 40%,rgba(5,7,15,.75))}
   .cursor{position:fixed;left:0;top:0;width:360px;height:360px;margin:-180px 0 0 -180px;border-radius:50%;z-index:0;pointer-events:none;
-    background:radial-gradient(circle,hsl(var(--hue) 100% 60% / .16),transparent 65%);mix-blend-mode:screen;opacity:0;transition:opacity .4s}
+    background:radial-gradient(circle,hsl(var(--hue) 100% 60% / .3),transparent 65%);mix-blend-mode:screen;opacity:0;transition:opacity .4s}
   .cursor.on{opacity:1}
+  .cdot,.cring{position:fixed;left:0;top:0;z-index:70;pointer-events:none;border-radius:50%;opacity:0;transition:opacity .3s,width .25s,height .25s,margin .25s,background .25s,border-color .25s}
+  .cdot{width:8px;height:8px;margin:-4px 0 0 -4px;background:var(--a1);box-shadow:0 0 14px var(--a1),0 0 30px var(--glow)}
+  .cring{width:38px;height:38px;margin:-19px 0 0 -19px;border:2px solid var(--a1);box-shadow:0 0 18px var(--glow),inset 0 0 12px var(--glow)}
+  .cdot.on,.cring.on{opacity:1}
+  .cring.big{width:64px;height:64px;margin:-32px 0 0 -32px;background:hsl(var(--hue) 100% 60% / .12);border-color:var(--a2)}
+  .cring.down{width:26px;height:26px;margin:-13px 0 0 -13px;background:hsl(var(--hue) 100% 65% / .3)}
   .progress{position:fixed;left:0;top:0;height:3px;width:100%;z-index:50;transform-origin:0 50%;transform:scaleX(0);
     background:linear-gradient(90deg,var(--a1),var(--a2));box-shadow:0 0 12px var(--glow)}
   main,header.top,footer{position:relative;z-index:2}
@@ -216,6 +222,8 @@
 <div class="gridfx" id="gridfx" aria-hidden="true"></div>
 <div class="vignette" aria-hidden="true"></div>
 <div class="cursor" id="cursor" aria-hidden="true"></div>
+<div class="cring" id="cring" aria-hidden="true"></div>
+<div class="cdot" id="cdot" aria-hidden="true"></div>
 
 <header class="top">
   <div class="wrap">
@@ -401,7 +409,7 @@
   /* ---------- estado de mouse e scroll ---------- */
   let tmx = innerWidth / 2, tmy = innerHeight / 3, mx = tmx, my = tmy;
   let hue = 210, targetHue = 210, lastY = scrollY, vel = 0;
-  const bar = $("#bar"), cursor = $("#cursor"), gridfx = $("#gridfx");
+  const bar = $("#bar"), cursor = $("#cursor"), cring = $("#cring"), cdot = $("#cdot"), gridfx = $("#gridfx");
   const orbs = $$(".orb"), photo = $("#photo"), photoBox = $("#photoBox"), timeline = $("#timeline");
 
   function onScroll() {
@@ -419,8 +427,15 @@
   addEventListener("resize", () => { onScroll(); sizeCanvas(); sizeCore(); });
 
   if (fine) {
-    addEventListener("pointermove", e => { tmx = e.clientX; tmy = e.clientY; cursor.classList.add("on"); }, { passive: true });
-    document.addEventListener("pointerleave", () => cursor.classList.remove("on"));
+    addEventListener("pointermove", e => {
+      tmx = e.clientX; tmy = e.clientY;
+      [cursor, cring, cdot].forEach(c => c.classList.add("on"));
+      const alvo = e.target.closest && e.target.closest("a,button,label,input,textarea,.tilt");
+      cring.classList.toggle("big", !!alvo);
+    }, { passive: true });
+    document.addEventListener("pointerleave", () => [cursor, cring, cdot].forEach(c => c.classList.remove("on")));
+    addEventListener("pointerdown", () => cring.classList.add("down"));
+    addEventListener("pointerup", () => cring.classList.remove("down"));
   }
 
   /* ---------- rede neural no fundo (reage ao mouse e ao scroll) ---------- */
@@ -554,6 +569,8 @@
     });
     gridfx.style.setProperty("--cx", mx + "px"); gridfx.style.setProperty("--cy", my + "px");
     cursor.style.transform = `translate3d(${mx}px, ${my}px, 0)`;
+    cring.style.transform = `translate3d(${mx}px, ${my}px, 0)`;
+    cdot.style.transform = `translate3d(${tmx}px, ${tmy}px, 0)`;
     photo.style.transform = `translate3d(${nx * 14}px, ${ny * 14}px, 0) rotateY(${nx * 10}deg) rotateX(${-ny * 10}deg)`;
     draw();
     drawCore(t, nx, ny);
