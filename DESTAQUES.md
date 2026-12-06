@@ -1,4 +1,4 @@
-# Destaques do Instagram (@enzo.meirelles14)
+# Destaques do Instagram (@enzomeirelles.ia)
 
 Ordem final, da esquerda para a direita. Os destaques que você já tem foram mantidos; os novos vêm na frente.
 
